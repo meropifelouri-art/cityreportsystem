@@ -92,10 +92,14 @@ def update_report(ticket_id):
     # If no JSON body was sent, there is nothing to update.
     if data is None:
         return jsonify({"error": "Missing JSON body"}), 400
+    
+    # Only allow certain fields to be updated. Ignore any other fields sent.
+    allowed_fields = ["title", "description", "category_id"]
+    citizen_data = {key: data[key] for key in allowed_fields if key in data}
 
     # Call the repository. It keeps old values for fields not sent,
     # and returns the ticket_id on success, or None if the report was not found.
-    result = db.update_report(ticket_id, data)
+    result = db.update_report(ticket_id, citizen_data)
 
     # If None, no report has this ticket id.
     if result is None:
