@@ -2,7 +2,7 @@ import mariadb
 import uuid     
 
 # Database connection settings (same values as compose.yaml)
-DATABASE_HOST = "localhost"
+DATABASE_HOST = "db"  # the name of the database service in docker-compose
 DATABASE_PORT = 3306
 DATABASE_USER = "city_admin"
 DATABASE_PASSWORD = "password"
