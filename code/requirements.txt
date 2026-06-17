@@ -3,3 +3,4 @@ mariadb
 python-dotenv
 streamlit
 pandas
+plotly

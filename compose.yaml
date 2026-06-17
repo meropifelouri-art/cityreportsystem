@@ -30,7 +30,7 @@ services:
       - db
 #rest api (flask)
   api:
-    build: .
+    build: ./code
     container_name: cityreport_api
     restart: always
     command: python main.py 
@@ -41,7 +41,7 @@ services:
 
  #admin dashboard (streamlit)
   dashboard:
-    build: .
+    build: ./code
     container_name: cityreport_dashboard
     restart: always
     command: streamlit run dashboard.py --server.port=8501 --server.address=0.0.0.0
@@ -51,3 +51,4 @@ services:
       - db 
 volumes:
   db_data:
+  
