@@ -28,6 +28,26 @@ services:
       - "8081:8080"
     depends_on:
       - db
+#rest api (flask)
+  api:
+    build: .
+    container_name: cityreport_api
+    restart: always
+    command: python main.py 
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
 
+ #admin dashboard (streamlit)
+  dashboard:
+    build: .
+    container_name: cityreport_dashboard
+    restart: always
+    command: streamlit run dashboard.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    depends_on:
+      - db 
 volumes:
   db_data:
