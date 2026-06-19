@@ -28,12 +28,12 @@ def get_district_from_coords(lat, lon):
         # Checking that specific location exists.
         if location and 'address' in location.raw:
             addr = location.raw['address']
-            return addr.get('city_district') or addr.get('suburb') or addr.get('municipality') or "Άγνωστη"
+            return addr.get('city_district') or addr.get('suburb') or addr.get('municipality') or "Unknown"
     except:
     	# Return of error
         return "Error"
     # Return of unknown value
-    return "Άγνωστη"
+    return "Unknown"
 
 # Loading of all reports once and keeping them in a DataFrame after 60 seconds.
 @st.cache_data(ttl=60)
@@ -64,7 +64,7 @@ def load_data():
         # Calculation of districts based on latitude and longitude
         df["district"] = df.apply(
             lambda row: get_district_from_coords(row[lat_col], row[lon_col]) 
-            if pd.notnull(row[lat_col]) and pd.notnull(row[lon_col]) else "Άγνωστη", axis=1
+            if pd.notnull(row[lat_col]) and pd.notnull(row[lon_col]) else "Unknown", axis=1
         )
     return df
 
@@ -229,7 +229,7 @@ with tab_manage:
                     result = db.update_report(selected_ticket, {"status_id": new_status})
                     if result is not None:
                         st.success(f"Status updated from {current_status} to {new_status}.")
-                        st.cache_data.clear()   # refresh the cached data
+                        load_data.clear() # Clear only the database cache to fetch fresh reports and protect OpenStreetMap API limits
                     else:
                         st.error("The report couldn't be updated.")
 
@@ -249,7 +249,7 @@ with tab_manage:
                     result = db.add_comment(selected_ticket, "admin", comment)
                     if result is not None:
                         st.success("Comment saved successfully.")
-                        st.cache_data.clear()
+                        load_data.clear() # Clear only the database cache to fetch fresh reports and protect OpenStreetMap API limits
                     else:
                         st.error("Comment could not be saved.")
                 else:
