@@ -28,6 +28,7 @@ services:
       - "8081:8080"
     depends_on:
       - db
+      
 #rest api (flask)
   api:
     build: ./code
