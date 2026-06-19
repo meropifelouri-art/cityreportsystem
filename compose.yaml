@@ -1,4 +1,4 @@
-version: '3.8'
+
 
 services:
 # Database service configuration
@@ -37,6 +37,8 @@ services:
     command: python main.py 
     ports:
       - "5000:5000"
+    volumes:
+      - ./code/uploads:/app/uploads #save photos to local folder
     depends_on:
       - db
 
@@ -48,8 +50,10 @@ services:
     command: streamlit run dashboard.py --server.port=8501 --server.address=0.0.0.0
     ports:
       - "8501:8501"
+    volumes:
+      - ./code/uploads:/app/uploads #read photos from local folder
     depends_on:
       - db 
+
 volumes:
   db_data:
-  

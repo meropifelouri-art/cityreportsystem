@@ -3,8 +3,7 @@ import pandas as pd # Importation of pandas library used for data management, pr
 import plotly.express as px # Importation of the plotly library for creating interactive charts and visual analytics
 import requests # Importation of requests library for communication with external REST APIs and AI services
 import datetime # Importation of datetime library for time access
-from geopy.geocoders import Nominatim # Importation of nominatim library for reverse geocoding operation
-from geopy.extra.rate_limiter import RateLimiter # Importation of rateLimiter library for limits usage and excessive requests prevention
+import os
 from app.repository import Repository # Importation of the created class "Repository" used for database operations
 
 # Definition of API keys for external API services and Groq
@@ -19,26 +18,27 @@ db = Repository()
 
 #Conversion of geographical coordinates into a district name via OpenStreetMap Nominatim
 @st.cache_data
-def get_district_from_coords(lat, lon):
-    geolocator = Nominatim(user_agent="city_report_app_v1")
-    reverse = RateLimiter(geolocator.reverse, min_delay_seconds=1)
-    try:
+#def get_district_from_coords(lat, lon):
+    #geolocator = Nominatim(user_agent="city_report_app_v1")
+    #reverse = RateLimiter(geolocator.reverse, min_delay_seconds=1)
+    #try:
         # Conversion of location for security reason
-        location = reverse((float(lat), float(lon)), language='el')
+       # location = reverse((float(lat), float(lon)), language='el')
         # Checking that specific location exists.
-        if location and 'address' in location.raw:
-            addr = location.raw['address']
-            return addr.get('city_district') or addr.get('suburb') or addr.get('municipality') or "Unknown"
-    except:
+       # if location and 'address' in location.raw:
+           # addr = location.raw['address']
+            #return addr.get('city_district') or addr.get('suburb') or addr.get('municipality') or "Unknown"
+    #except:
     	# Return of error
-        return "Error"
+       # return "Error"
     # Return of unknown value
-    return "Unknown"
+   # return "Unknown"
 
 # Loading of all reports once and keeping them in a DataFrame after 60 seconds.
 @st.cache_data(ttl=60)
 def load_data():
     reports = db.get_reports()
+
     df = pd.DataFrame(reports)
     if df.empty:
         return df
@@ -56,16 +56,16 @@ def load_data():
     lon_col = next((c for c in df.columns if "lon" in c.lower() or "lng" in c.lower()), None)
 
     # Checking that latitude and longitude don't exist
-    if lat_col and lon_col and "district" not in df.columns:
+    #if lat_col and lon_col and "district" not in df.columns:
         # Conversion of coordinate columns into numeric values.
-        df[lat_col] = pd.to_numeric(df[lat_col], errors='coerce')
-        df[lon_col] = pd.to_numeric(df[lon_col], errors='coerce')
+       # df[lat_col] = pd.to_numeric(df[lat_col], errors='coerce')
+        #df[lon_col] = pd.to_numeric(df[lon_col], errors='coerce')
         
         # Calculation of districts based on latitude and longitude
-        df["district"] = df.apply(
-            lambda row: get_district_from_coords(row[lat_col], row[lon_col]) 
-            if pd.notnull(row[lat_col]) and pd.notnull(row[lon_col]) else "Unknown", axis=1
-        )
+       # df["district"] = df.apply(
+           # lambda row: get_district_from_coords(row[lat_col], row[lon_col]) 
+            #if pd.notnull(row[lat_col]) and pd.notnull(row[lon_col]) else "Unknown", axis=1
+       # )
     return df
 
 def ask_ai(problem):
@@ -164,11 +164,13 @@ with tab_reports:
         )
         row = df_copy[df_copy["ticket_id"] == photo_ticket].iloc[0]
         photo_path = row.get("photo_path")
-        #Checking the photograph display when it exists, otherwise appropriate message display 
-        if photo_path:
+        
+        # Check if photo_path is a string and if the file actually exists
+        if isinstance(photo_path, str) and os.path.exists(photo_path):
             st.image(photo_path, caption=f"Photo for {photo_ticket}", width=420)
         else:
-            st.info("This report has no photo.")
+            # If it's a number (float) or the file doesn't exist, show a notification
+            st.info("This report has no valid photo.")
 
 # Definition of reports management subsystem
 with tab_manage:
@@ -292,12 +294,12 @@ with tab_analytics:
             st.plotly_chart(fig_status, use_container_width=True)
             
             # Calculation of reports count in each district
-            district_counts = df_copy["district"].value_counts().reset_index()
-            district_counts.columns = ["District", "Count"]
+           # district_counts = df_copy["district"].value_counts().reset_index()
+            #district_counts.columns = ["District", "Count"]
             # Diagram representation of reports count in each district
-            fig_district = px.bar(
-                district_counts, x="District", y="Count", title="Reports by district"
-            )
+            #fig_district = px.bar(
+               # district_counts, x="District", y="Count", title="Reports by district"
+           # )
             st.plotly_chart(fig_district, use_container_width=True)
 	
 	# Definition of reports frequencies diagrams section
@@ -321,12 +323,12 @@ with tab_analytics:
             st.plotly_chart(fig_status, use_container_width=True)
 
             # Calculation of reports count in each district
-            district_counts = df_copy["district"].value_counts().reset_index()
-            district_counts.columns = ["District", "Count"]
+           # district_counts = df_copy["district"].value_counts().reset_index()
+           # district_counts.columns = ["District", "Count"]
             # Diagram representation of reports count in each district
-            fig_district = px.pie(
-                district_counts, names="District", values="Count", title="Reports by district"
-            )
+           # fig_district = px.pie(
+               # district_counts, names="District", values="Count", title="Reports by district"
+           # )
             st.plotly_chart(fig_district, use_container_width=True)
 
         r2c1, r2c2 = st.columns(2)
