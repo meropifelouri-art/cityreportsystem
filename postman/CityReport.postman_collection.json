@@ -12,13 +12,45 @@
         "method": "POST",
         "header": [],
         "body": {
-          "mode": "raw",
-          "raw": "{\r\n    \"title\": \"Pothole on Stadiou\",\r\n    \"description\": \"Large pothole damaging vehicles\",\r\n    \"category_id\": \"CAT-01\",\r\n    \"latitude\": 37.9838,\r\n    \"longitude\": 23.7275\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Broken street light at the port",
+              "type": "text",
+              "uuid": "69843ced-0972-42e0-8137-26b99d9b4d9a"
+            },
+            {
+              "key": "description",
+              "value": "The main street light near the lighthouse is completely shattered",
+              "type": "text",
+              "uuid": "3d3f26d6-da9a-431e-9308-67524fc57848"
+            },
+            {
+              "key": "category_id",
+              "value": "CAT-02",
+              "type": "text",
+              "uuid": "fe19a09c-256f-4739-891e-7ab598174b44"
+            },
+            {
+              "key": "latitude",
+              "value": "36.7558",
+              "type": "text",
+              "uuid": "d55d79d6-06f9-4e1c-bba0-19898b773e96"
+            },
+            {
+              "key": "longitude",
+              "value": "22.5672",
+              "type": "text",
+              "uuid": "fffcc39a-5e10-4d3e-ac92-5385320cc5a9"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "uuid": "c391b5a5-9a72-4f25-886b-ca1e846b6688",
+              "src": "/C:/Users/FJ/OneDrive/Desktop/photo00.jpg"
             }
-          }
+          ]
         },
         "url": {
           "raw": "http://127.0.0.1:5000/reports",
@@ -65,7 +97,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://127.0.0.1:5000/reports/a0ac9487-4a4e-45aa-afb0-1aafa563b744",
+          "raw": "http://127.0.0.1:5000/reports/a1f4c2d0-1111-4a01-9b01-000000000001",
           "protocol": "http",
           "host": [
             "127",
@@ -76,7 +108,7 @@
           "port": "5000",
           "path": [
             "reports",
-            "a0ac9487-4a4e-45aa-afb0-1aafa563b744"
+            "a1f4c2d0-1111-4a01-9b01-000000000001"
           ]
         }
       },
@@ -97,7 +129,7 @@
           }
         },
         "url": {
-          "raw": "http://127.0.0.1:5000/reports/a0ac9487-4a4e-45aa-afb0-1aafa563b744",
+          "raw": "http://127.0.0.1:5000/reports/a1f4c2d0-1111-4a01-9b01-000000000001",
           "protocol": "http",
           "host": [
             "127",
@@ -108,7 +140,7 @@
           "port": "5000",
           "path": [
             "reports",
-            "a0ac9487-4a4e-45aa-afb0-1aafa563b744"
+            "a1f4c2d0-1111-4a01-9b01-000000000001"
           ]
         }
       },
@@ -129,7 +161,7 @@
           }
         },
         "url": {
-          "raw": "http://127.0.0.1:5000/reports/a0ac9487-4a4e-45aa-afb0-1aafa563b744/comments",
+          "raw": "http://127.0.0.1:5000/reports/a1f4c2d0-1111-4a01-9b01-000000000001/comments",
           "protocol": "http",
           "host": [
             "127",
@@ -140,7 +172,7 @@
           "port": "5000",
           "path": [
             "reports",
-            "a0ac9487-4a4e-45aa-afb0-1aafa563b744",
+            "a1f4c2d0-1111-4a01-9b01-000000000001",
             "comments"
           ]
         }
@@ -153,7 +185,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://127.0.0.1:5000/reports/a0ac9487-4a4e-45aa-afb0-1aafa563b744/comments",
+          "raw": "http://127.0.0.1:5000/reports/a1f4c2d0-1111-4a01-9b01-000000000001/comments",
           "protocol": "http",
           "host": [
             "127",
@@ -164,7 +196,7 @@
           "port": "5000",
           "path": [
             "reports",
-            "a0ac9487-4a4e-45aa-afb0-1aafa563b744",
+            "a1f4c2d0-1111-4a01-9b01-000000000001",
             "comments"
           ]
         }
