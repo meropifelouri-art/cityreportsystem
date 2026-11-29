@@ -7,8 +7,8 @@ import os
 from app.repository import Repository # Importation of the created class "Repository" used for database operations
 
 # Definition of API keys for external API services and Groq
-OPENWEATHER_API_KEY = "31a5ee49e788bdfd0ed31b775b9aa810"
-GROQ_API_KEY = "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"
+OPENWEATHER_API_KEY = ""
+GROQ_API_KEY = ""
 
 # Definition of webpage width
 st.set_page_config(page_title="CityReport Admin Dashboard", layout="wide")
